@@ -17,8 +17,22 @@ router.get("/about", (req, res) => {
     res.render("about.ejs", shopData)
 });
 
-outer.get("/search", (req, res) => {
+router.get("/search", (req, res) => {
     res.render("search.ejs", shopData)
+});
+
+router.get('/search_result', function (req, res) {
+    // TODO: search in the database
+    res.send(req.query);
+ });
+ res.send("You searched for " + req.query.search_text + " in " + req.query.category);
+
+ router.get("/register", (req,res) => {
+    res.render("register.ejs",  shopData); 
+}); 
+ 
+router.post("/registered", (req,res) => { 
+  res.send(req.body) 
 });
 // Export the router object so index.js can access it
 module.exports = router;
