@@ -1,10 +1,22 @@
 <!doctype html>
 <html>
-  <head>
-    <title>The Thirsty Student</title>
-  </head>
-  <body>
-    <h1>About The Thirsty Student Shop</h1>
-    <p>We sell all sorts of drinks</p>
-  </body>
+<head>
+  <title><%= shopName %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <h1>About <%= shopName %> Shop</h1>
+  <p>We sell all sorts of drinks!</p>
+
+  <h2>Our Shop Locations</h2>
+  <ul>
+    <% shops.forEach(s => { %>
+      <li>
+        <strong><%= s.name %></strong><br>
+        Manager: <%= s.manager %><br>
+        Address: <%= s.address %>
+      </li><br>
+    <% }) %>
+  </ul>
+</body>
 </html>

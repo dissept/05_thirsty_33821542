@@ -1,6 +1,7 @@
 // Setup express and ejs
 var express = require ('express')
 var ejs = require('ejs')
+app.use(express.static('public'));
 
 // Create the express application object
 const app = express()

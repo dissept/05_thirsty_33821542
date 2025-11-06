@@ -4,9 +4,16 @@ const router = express.Router();
 
 // Define the Data
 var shopData = {
-    shopName: "Ana's Drinks",
-    productCategories: ["Beer", "Wine", "Soft Drinks", "Hot Drinks"]
-};
+        shopName: "Ana's drinks shop",
+        productCategories: ["Beer", "Wine", "Soft Drinks", "Hot Drinks"],
+        shops: [
+          { name: "New Cross", manager: "Sarah Jones", address: "12 High St, London SE14" },
+          { name: "Deptford", manager: "Mark Johnson", address: "77 River Road, London SE8" },
+          { name: "Greenwich", manager: "Amina Khan", address: "24 Market Square, London SE10" }
+        ]
+      };
+      
+
 
 // Handle the main routes
 router.get("/", (req, res) => {
@@ -37,6 +44,16 @@ router.post("/registered", (req, res) => {
   
     res.send('Hello ' + first + ' ' + last + ', your email is ' + email + '. You are now registered!');
   });
+
+  router.get("/survey", (req, res) => {
+    res.render("survey.ejs", shopData);
+  });
+  
+  router.post("/survey_submitted", (req, res) => {
+    const data = req.body;
+    res.render("survey_result.ejs", { ...shopData, data });
+  });
+  
   
 // Export the router object so index.js can access it
 module.exports = router;
