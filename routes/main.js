@@ -23,16 +23,20 @@ router.get("/search", (req, res) => {
 
 router.get('/search_result', function (req, res) {
     // TODO: search in the database
-    res.send(req.query);
- });
- res.send("You searched for " + req.query.search_text + " in " + req.query.category);
-
- router.get("/register", (req,res) => {
+    res.send("You searched for " + req.query.search_text + " in " + req.query.category);
+});
+ 
+router.get("/register", (req,res) => {
     res.render("register.ejs",  shopData); 
 }); 
  
-router.post("/registered", (req,res) => { 
-  res.send(req.body) 
-});
+router.post("/registered", (req, res) => { 
+    const first = req.body.first;
+    const last = req.body.last;
+    const email = req.body.email;
+  
+    res.send('Hello ' + first + ' ' + last + ', your email is ' + email + '. You are now registered!');
+  });
+  
 // Export the router object so index.js can access it
 module.exports = router;
