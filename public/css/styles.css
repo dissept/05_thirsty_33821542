@@ -1,0 +1,147 @@
+/* Simple site-wide stylesheet
+	 - CSS variables for easy theming
+	 - Basic reset and typography
+	 - Layout utilities, header/nav, form and button styles
+	 - Cards, tables and responsive behaviors
+*/
+
+:root{
+	--bg: #f7f9fc;
+	--card: #ffffff;
+	--primary: #0b74de;
+	--accent: #ff7a59;
+	--muted: #6b7280;
+	--text: #0f172a;
+	--radius: 8px;
+	--max-width: 1100px;
+}
+
+/* Simple reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+	margin:0;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background:var(--bg);
+	color:var(--text);
+	line-height:1.45;
+	-webkit-font-smoothing:antialiased;
+}
+
+.container{
+	width:100%;
+	max-width:var(--max-width);
+	margin:0 auto;
+	padding:1rem;
+}
+
+/* Header / Navigation */
+header.site-header{
+	background:linear-gradient(90deg, rgba(11,116,222,0.06), rgba(255,122,89,0.03));
+	border-bottom:1px solid rgba(15,23,42,0.04);
+}
+.site-header .container{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:1rem;
+	padding:0.75rem 1rem;
+}
+.brand{
+	display:flex;
+	align-items:center;
+	gap:0.6rem;
+	font-weight:600;
+	color:var(--primary);
+}
+.brand img{height:36px; width:auto; display:block}
+
+nav.site-nav{
+	display:flex;
+	gap:0.5rem;
+	align-items:center;
+}
+nav.site-nav a{
+	text-decoration:none;
+	color:var(--muted);
+	padding:0.45rem 0.65rem;
+	border-radius:6px;
+}
+nav.site-nav a:hover{color:var(--text); background:rgba(15,23,42,0.03)}
+
+/* Main content */
+main{
+	padding:2rem 0;
+}
+
+/* Card */
+.card{
+	background:var(--card);
+	border-radius:var(--radius);
+	box-shadow:0 6px 18px rgba(15,23,42,0.04);
+	padding:1rem;
+}
+
+.grid{
+	display:grid;
+	grid-template-columns:repeat(12,1fr);
+	gap:1rem;
+}
+.col-6{grid-column: span 6}
+.col-4{grid-column: span 4}
+.col-12{grid-column: span 12}
+
+@media (max-width:900px){
+	.col-6,.col-4{grid-column: span 12}
+}
+
+/* Form styles */
+label{display:block; font-size:0.95rem; margin-bottom:0.35rem; color:var(--muted)}
+input[type='text'], input[type='email'], input[type='password'], select, textarea{
+	width:100%;
+	padding:0.6rem 0.75rem;
+	border:1px solid rgba(15,23,42,0.08);
+	border-radius:6px;
+	background:transparent;
+	font-size:1rem;
+}
+textarea{min-height:120px; resize:vertical}
+.form-row{display:flex; gap:0.75rem}
+.form-row .col{flex:1}
+
+/* Buttons */
+.btn{display:inline-block; padding:0.55rem 0.9rem; border-radius:6px; cursor:pointer; border:0; font-weight:600}
+.btn-primary{background:var(--primary); color:#fff}
+.btn-outline{background:transparent; border:1px solid rgba(15,23,42,0.08); color:var(--text)}
+.btn:disabled{opacity:0.6; cursor:not-allowed}
+
+/* Utility */
+.muted{color:var(--muted)}
+.center{text-align:center}
+.spaced{margin-top:1rem}
+.small{font-size:0.85rem}
+
+/* Table */
+table{width:100%; border-collapse:collapse; background:transparent}
+thead th{background:transparent; text-align:left; padding:0.5rem 0.75rem; color:var(--muted); font-weight:600}
+tbody td{padding:0.6rem 0.75rem; border-top:1px solid rgba(15,23,42,0.04)}
+
+/* Footer */
+footer.site-footer{padding:1rem 0; color:var(--muted); font-size:0.95rem}
+
+/* Small responsive helper for forms/pages */
+.hero{
+	padding:2rem 1rem;
+	background:linear-gradient(180deg, rgba(11,116,222,0.03), transparent);
+	border-radius:12px;
+}
+
+/* Search input specific style from views/search.ejs */
+.search-row{display:flex; gap:0.5rem}
+.search-row input{flex:1}
+
+/* Simple accessibility focus state */
+:focus{outline:3px solid rgba(11,116,222,0.15); outline-offset:2px}
+
+/* End of file */
+
