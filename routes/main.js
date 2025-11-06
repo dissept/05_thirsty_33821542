@@ -45,14 +45,14 @@ router.post("/registered", (req, res) => {
     res.send('Hello ' + first + ' ' + last + ', your email is ' + email + '. You are now registered!');
   });
 
-  router.get("/survey", (req, res) => {
+router.get("/survey", (req, res) => {
     res.render("survey.ejs", shopData);
-  });
+});
   
-  router.post("/survey_submitted", (req, res) => {
+router.post("/survey_submitted", (req, res) => {
     const data = req.body;
     res.render("survey_result.ejs", { ...shopData, data });
-  });
+});
   
   
 // Export the router object so index.js can access it

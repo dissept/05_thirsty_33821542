@@ -1,7 +1,6 @@
 // Setup express and ejs
 var express = require ('express')
 var ejs = require('ejs')
-app.use(express.static('public'));
 
 // Create the express application object
 const app = express()
@@ -12,6 +11,9 @@ app.set('view engine', 'ejs');
 
 // Set up the body parser 
 app.use(express.urlencoded({ extended: true })); 
+
+// Serve static files from the public folder
+app.use(express.static('public'));
 
 // Load the route handlers
 const mainRoutes = require("./routes/main");  
